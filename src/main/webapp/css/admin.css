@@ -1,0 +1,130 @@
+/* =====================================================
+   GlowCart admin area. Loaded after style.css, so it uses
+   the same colours, fonts, buttons and form fields.
+   ===================================================== */
+.admin { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; background: var(--ivory); }
+.admin-main { min-width: 0; padding: 44px 48px 72px; }
+.admin h1 { font-size: 2.75rem; font-weight: 300; }
+.admin .panel { background: #fffdf9; }
+
+/* ---------- Side menu ---------- */
+.side-menu { display: flex; flex-direction: column; background: var(--cream); border-right: 1px solid var(--line); padding: 36px 20px 28px; position: sticky; top: 0; height: 100vh; }
+.side-menu .logo { padding-inline: 14px; margin-bottom: 40px; }
+.side-menu .logo small { display: block; margin-top: 6px; font: 400 0.9375rem/1.3 var(--body); letter-spacing: 0; color: var(--muted); }
+.side-menu a:not(.logo) { display: block; padding: 11px 14px; border-radius: 3px; text-decoration: none; transition: background-color 0.2s; }
+.side-menu a:not(.logo):hover { background: var(--beige); color: var(--brown); }
+.side-menu nav a.active { background: var(--brown); color: var(--ivory); }
+.side-menu nav a.active:hover { background: var(--brown); color: var(--ivory); }
+.side-foot { margin-top: auto; padding-top: 18px; border-top: 1px solid #d5c6b4; }
+.side-foot p { padding: 4px 14px; font-size: 0.9375rem; color: var(--muted); }
+.side-foot button { width: 100%; padding: 11px 14px; border: 0; border-radius: 3px; background: none; color: var(--brown); font: inherit; text-align: left; cursor: pointer; }
+.side-foot button:hover { background: var(--beige); }
+
+/* ---------- Page parts ---------- */
+.admin-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.admin .panel { margin-bottom: 24px; padding: 24px; }
+.admin-columns { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: stretch; }
+.admin-columns > .panel { min-width: 0; }
+.admin .hint { margin-bottom: 16px; }
+
+/* ---------- Dashboard ---------- */
+.stat-grid { display: grid; grid-template-columns: 1.7fr repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 22px; border: 1px solid var(--line); border-radius: 3px; background: #fffdf9; text-decoration: none; }
+a.stat { transition: border-color 0.2s; }
+a.stat:hover { border-color: var(--rose); color: var(--brown); }
+.stat span { font-size: 0.9375rem; line-height: 1.4; color: var(--muted); }
+.stat strong { font: 300 2.75rem/1 var(--display); letter-spacing: -0.02em; }
+.stat-main { background: #ecd5cb; border-color: #ecd5cb; }
+.stat-main span { color: var(--brown); }
+.stat-main strong { font-size: 3.5rem; }
+.admin .alert-panel { background: #f8ecd6; border-color: #ead5ae; }
+.admin .alert-panel.all-good { background: #fffdf9; border-color: var(--line); }
+.alert-panel .count { background: #8a5320; vertical-align: middle; margin-left: 6px; }
+.alert-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px 20px; }
+.alert-list li { display: flex; gap: 12px; align-items: center; line-height: 1.4; }
+.alert-list img { width: 48px; aspect-ratio: 4 / 5; object-fit: cover; }
+.day-chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.day-chart li { display: flex; flex-direction: column; text-align: center; font-size: 0.875rem; }
+.bar-space { display: flex; align-items: flex-end; justify-content: center; height: 170px; border-bottom: 1px solid #c9b8a5; margin-block: 4px 6px; }
+.day-chart .bar { width: min(100%, 44px); background: #b9796b; }
+.bar-value { font-variant-numeric: tabular-nums; }
+.bar-label { color: var(--muted); }
+.status-chart li { display: grid; grid-template-columns: 88px 1fr 28px; align-items: center; gap: 12px; padding-block: 9px; }
+.status-chart li > span:last-child { text-align: right; font-weight: 600; }
+.bar-track { height: 10px; background: var(--cream); }
+.bar-track .bar { display: block; height: 100%; background: #b9796b; }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; min-width: 440px; border-collapse: collapse; }
+.admin-main > .panel table { min-width: 760px; }
+th { text-align: left; font-size: 0.875rem; font-weight: 600; color: var(--muted); padding: 0 14px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+.number { text-align: right; padding-right: 28px; font-variant-numeric: tabular-nums; }
+.product-cell { display: flex; align-items: center; gap: 14px; min-width: 200px; }
+.product-cell img { width: 44px; aspect-ratio: 4 / 5; object-fit: cover; flex: none; }
+.inactive .product-cell { opacity: 0.6; }
+.low { color: #8a5320; }
+.actions { white-space: nowrap; }
+.actions form { display: inline-block; margin-left: 12px; }
+.search-row { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.search-row input { max-width: 320px; min-height: 40px; }
+.stock-form { display: flex; gap: 10px; }
+.stock-form input[type="number"] { width: 96px; min-height: 40px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tabs a { padding: 8px 18px; border: 1px solid var(--line); border-radius: 3px; text-decoration: none; transition: border-color 0.2s; }
+.tabs a:hover { border-color: var(--brown); }
+.tabs a.active { background: var(--brown); border-color: var(--brown); color: var(--ivory); }
+
+/* ---------- Forms ---------- */
+.product-form { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: start; margin-top: 24px; }
+.check-row { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.check-row label, .check-line { display: flex; align-items: center; gap: 10px; }
+.form-image { width: 150px; margin-bottom: 16px; }
+input[type="file"] { padding: 9px; }
+.status-form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.status-form label { font-weight: 550; }
+.status-form select { width: auto; min-width: 160px; min-height: 40px; padding-block: 6px; }
+.status-form .hint { width: 100%; margin: 0; }
+.category-list li { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.category-list img { width: 64px; height: 80px; object-fit: cover; }
+.category-list strong { font: 400 1.25rem/1.3 var(--display); }
+.category-list + .hint { margin: 16px 0 0; }
+.confirm-inline { display: inline-block; margin-left: 12px; }
+.confirm-inline summary { cursor: pointer; color: var(--danger); }
+.confirm-inline form { margin: 8px 0 0; }
+.admin-login { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 100vh; }
+.admin-login .login-image { width: 100%; height: 100vh; object-fit: cover; }
+.admin-login main { width: min(400px, 100% - 48px); margin: 48px auto; }
+.admin-login h1 { font-weight: 300; margin: 40px 0 28px; }
+.admin-login main > p:last-child { margin-top: 22px; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+    .stat-grid { grid-template-columns: repeat(4, 1fr); }
+    .stat-main { grid-column: 1 / -1; }
+    .admin-columns, .product-form { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 860px) {
+    .admin-login { grid-template-columns: 1fr; }
+    .admin-login .login-image { display: none; }
+    .admin { display: block; }
+    .side-menu { position: static; height: auto; padding: 18px 14px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .side-menu .logo small { display: inline; }
+    .side-menu .logo { margin-bottom: 14px; }
+    .side-menu nav { display: flex; overflow-x: auto; gap: 4px; }
+    .side-foot { display: flex; align-items: center; margin-top: 10px; padding-top: 8px; }
+    .side-foot p { margin-right: auto; }
+    .side-foot button { width: auto; }
+    .admin-main { padding: 28px 18px 56px; }
+    .admin h1 { font-size: 2.25rem; }
+}
+@media (max-width: 560px) {
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .day-chart { gap: 4px; }
+    .day-chart li { font-size: 0.75rem; }
+    .category-list li { grid-template-columns: auto 1fr; }
+    .category-list .actions { grid-column: 2; }
+}

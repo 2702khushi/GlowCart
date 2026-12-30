@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+    <!-- Browsers will not send our session cookie with forms posted from other websites (CSRF protection) -->
+    <CookieProcessor sameSiteCookies="lax" />
+</Context>

@@ -1,0 +1,37 @@
+<%-- Progress steps, products and address of one order. Used by the customer page and the admin page.
+     The page must define "order", "steps" and "ctx". --%>
+<c:choose>
+    <c:when test="${order.status == 'Cancelled'}">
+        <p class="form-error">This order was cancelled and its products were returned to stock.</p>
+    </c:when>
+    <c:otherwise>
+        <ol class="steps">
+            <c:forEach items="${steps}" var="step" varStatus="loop">
+                <li class="${loop.index <= order.stepNumber ? 'done' : ''}" ${loop.index == order.stepNumber ? 'aria-current="step"' : ''}>${step}</li>
+            </c:forEach>
+        </ol>
+    </c:otherwise>
+</c:choose>
+<div class="order-columns">
+    <div class="panel">
+        <h2>Products</h2>
+        <ul class="mini-list">
+            <c:forEach items="${order.items}" var="item">
+                <li><img src="${ctx}${item.imageUrl}" alt="" width="56" height="56">
+                    <span><c:out value="${item.productName}"/><br>
+                        <small class="muted">${item.quantity} &times; &#8377;<fmt:formatNumber value="${item.price}" pattern="#,##0.##"/></small></span>
+                    <span>&#8377;<fmt:formatNumber value="${item.subtotal}" pattern="#,##0.##"/></span></li>
+            </c:forEach>
+        </ul>
+        <dl class="totals">
+            <dt>Delivery</dt><dd>Free</dd>
+            <dt class="total">Total</dt><dd class="total">&#8377;<fmt:formatNumber value="${order.totalAmount}" pattern="#,##0.00"/></dd>
+        </dl>
+    </div>
+    <div class="panel">
+        <h2>Delivery</h2>
+        <address><strong><c:out value="${order.customerName}"/></strong><br><c:out value="${order.deliveryAddress}"/><br>Phone: <c:out value="${order.phone}"/></address>
+        <h2>Payment</h2>
+        <p><c:out value="${order.paymentMethod}"/></p>
+    </div>
+</div>
